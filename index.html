@@ -25,7 +25,7 @@
 </div>
 
 <script>
-const CLIENT_ID = 'const CLIENT_ID = '123456789-abcdefg.apps.googleusercontent.com';';
+const CLIENT_ID = '1234567890-abcdefghijk.apps.googleusercontent.com';
 const msg = document.getElementById('msg');
 
 async function onGoogle(resp) {
@@ -46,6 +46,10 @@ async function onGoogle(resp) {
 }
 
 window.onload = function () {
+  if (CLIENT_ID.indexOf('.apps.googleusercontent.com') === -1) {
+    msg.textContent = 'Client ID belum diisi di index.html';
+    return;
+  }
   const t = setInterval(function () {
     if (window.google && google.accounts) {
       clearInterval(t);
